@@ -1,0 +1,45 @@
+import pandas as pd
+import streamlit as st
+
+from utils import api_client as api
+
+st.set_page_config(page_title="GAD-7", page_icon="🧠")
+
+if not st.session_state.get("token"):
+    st.warning("Please log in from the Home page first.")
+    st.stop()
+
+st.title("🧠 GAD-7 Anxiety Screening")
+st.caption(
+    "Over the last 2 weeks, how often have you been bothered by the following? "
+    "This is a screening tool, not a diagnosis."
+)
+
+qr = api.gad7_questions()
+if qr.status_code != 200:
+    st.error("Could not load questions.")
+    st.stop()
+
+data = qr.json()
+questions = data["questions"]
+options = data["options"]
+
+with st.form("gad7_form"):
+    answers = []
+    for i, q in enumerate(questions):
+        ans = st.radio(f"{i + 1}. {q}", options, key=f"gad7_{i}", horizontal=True)
+        answers.append(options.index(ans))
+    submitted = st.form_submit_button("Submit Assessment")
+    if submitted:
+        r = api.submit_gad7(answers)
+        if r.status_code == 200:
+            result = r.json()
+            st.success(f"Total score: {result['total_score']} — Severity: {result['severity']}")
+        else:
+            st.error(r.json().get("detail", "Submission failed"))
+
+st.subheader("History")
+hr = api.gad7_history()
+if hr.status_code == 200 and hr.json():
+    df = pd.DataFrame(hr.json())
+    st.dataframe(df[["date", "total_score", "severity"]], use_container_width=True)
