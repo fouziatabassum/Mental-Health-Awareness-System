@@ -126,9 +126,51 @@ h1, h2, h3 { color: var(--ink) !important; font-weight: 600; }
 .crisis-banner { background: rgba(229, 115, 115, 0.12); border: 1px solid rgba(229, 115, 115, 0.35); border-radius: 12px; padding: 16px; margin: 16px 0; color: #E57373; }
 
 /* Tabs */
-.stTabs [data-baseweb="tab-list"] { background: var(--bg-card); border-radius: 10px; padding: 4px; border: 1px solid var(--border); }
-.stTabs [data-baseweb="tab"] { color: var(--ink-soft) !important; }
-.stTabs [aria-selected="true"] { background: var(--sage) !important; color: var(--bg-deep) !important; }
+/* ── Tabs ── */
+.stTabs [data-baseweb="tab-list"] {
+  background: var(--bg-card) !important;
+  border-radius: 14px !important;
+  padding: 6px !important;
+  gap: 6px !important;
+  border: 1px solid var(--border) !important;
+}
+
+.stTabs [data-baseweb="tab"] {
+  color: var(--ink-soft) !important;
+  background: transparent !important;
+  border-radius: 9px !important;
+  padding: 10px 22px !important;
+  transition: background 0.25s ease, color 0.25s ease, transform 0.15s ease !important;
+}
+
+/* Soft hover */
+.stTabs [data-baseweb="tab"]:hover {
+  background: var(--bg-hover) !important;
+  color: var(--ink) !important;
+}
+
+.stTabs [data-baseweb="tab"]:active {
+  transform: scale(0.98);
+}
+
+/* Selected tab — soft sage tint instead of solid block */
+.stTabs [aria-selected="true"] {
+  background: rgba(136, 176, 75, 0.16) !important;
+  color: var(--sage) !important;
+  box-shadow: inset 0 0 0 1px rgba(136, 176, 75, 0.35) !important;
+}
+
+/* Remove the hard underline/highlight bar */
+.stTabs [data-baseweb="tab-highlight"],
+.stTabs [data-baseweb="tab-border"] {
+  display: none !important;
+}
+
+/* Keep text from touching edges */
+.stTabs [data-baseweb="tab"] p,
+.stTabs [data-baseweb="tab"] div {
+  margin: 0 !important;
+}
 
 /* Buttons */
 .stButton > button { background: var(--sage) !important; color: var(--bg-deep) !important; border: none !important; border-radius: 10px !important; font-weight: 600; }
