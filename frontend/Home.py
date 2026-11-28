@@ -126,50 +126,57 @@ h1, h2, h3 { color: var(--ink) !important; font-weight: 600; }
 .crisis-banner { background: rgba(229, 115, 115, 0.12); border: 1px solid rgba(229, 115, 115, 0.35); border-radius: 12px; padding: 16px; margin: 16px 0; color: #E57373; }
 
 /* Tabs */
-/* ── Tabs ── */
+/* ── Tabs: padded, rounded, soft ── */
 .stTabs [data-baseweb="tab-list"] {
   background: var(--bg-card) !important;
   border-radius: 14px !important;
-  padding: 6px !important;
-  gap: 6px !important;
+  padding: 8px !important;
+  gap: 8px !important;
   border: 1px solid var(--border) !important;
+  height: auto !important;
 }
 
-.stTabs [data-baseweb="tab"] {
+.stTabs [data-baseweb="tab"],
+.stTabs button[role="tab"] {
+  height: auto !important;
+  min-height: 46px !important;
   color: var(--ink-soft) !important;
   background: transparent !important;
-  border-radius: 9px !important;
-  padding: 10px 22px !important;
-  transition: background 0.25s ease, color 0.25s ease, transform 0.15s ease !important;
+  border-radius: 10px !important;
+  padding: 12px 30px !important;
+  transition: background 0.25s ease, color 0.25s ease !important;
+}
+
+/* Text inside the tab */
+.stTabs [data-baseweb="tab"] p,
+.stTabs button[role="tab"] p {
+  margin: 0 !important;
+  line-height: 1.2 !important;
+  font-size: 15px !important;
 }
 
 /* Soft hover */
-.stTabs [data-baseweb="tab"]:hover {
+.stTabs [data-baseweb="tab"]:hover,
+.stTabs button[role="tab"]:hover {
   background: var(--bg-hover) !important;
   color: var(--ink) !important;
 }
 
-.stTabs [data-baseweb="tab"]:active {
-  transform: scale(0.98);
-}
-
-/* Selected tab — soft sage tint instead of solid block */
+/* Selected tab — soft sage pill */
 .stTabs [aria-selected="true"] {
-  background: rgba(136, 176, 75, 0.16) !important;
+  background: rgba(136, 176, 75, 0.18) !important;
   color: var(--sage) !important;
-  box-shadow: inset 0 0 0 1px rgba(136, 176, 75, 0.35) !important;
+  box-shadow: inset 0 0 0 1px rgba(136, 176, 75, 0.40) !important;
 }
 
-/* Remove the hard underline/highlight bar */
+/* Kill the underline bar in every Streamlit version */
 .stTabs [data-baseweb="tab-highlight"],
-.stTabs [data-baseweb="tab-border"] {
+.stTabs [data-baseweb="tab-border"],
+.stTabs div[data-baseweb="tab-highlight"],
+[data-testid="stTabs"] [data-baseweb="tab-highlight"] {
   display: none !important;
-}
-
-/* Keep text from touching edges */
-.stTabs [data-baseweb="tab"] p,
-.stTabs [data-baseweb="tab"] div {
-  margin: 0 !important;
+  height: 0 !important;
+  background: transparent !important;
 }
 
 /* Buttons */
