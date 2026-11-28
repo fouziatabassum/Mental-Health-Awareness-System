@@ -101,9 +101,7 @@ def generate_insight(db: Session, user_id: int) -> models.AIInsight:
     if self_harm_flag:
         recommendation = (
             "You indicated thoughts of self-harm on a recent screening. Please reach out to a "
-            "licensed mental health professional or a crisis line right away. In INDIA you can "
-            "call or text 14416 (Suicide & Crisis Lifeline). This tool is not a substitute for "
-            "professional care."
+            "licensed mental health professional or a crisis line right away."
         )
     elif latest_phq and latest_phq.severity in ("Moderately Severe", "Severe"):
         recommendation = (
