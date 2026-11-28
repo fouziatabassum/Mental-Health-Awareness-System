@@ -82,5 +82,5 @@ st.divider()
 st.caption(
     "⚠️ MindScope AI provides screening and wellness monitoring only. It does not diagnose any "
     "condition and is not a substitute for professional care. If you are in crisis, contact local "
-    "emergency services or a crisis line immediately (e.g. 14416 in the INDIA)."
+    "emergency services or a crisis line immediately (e.g.14416 in the INDIA)."
 )
