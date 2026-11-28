@@ -6,6 +6,7 @@ from utils import api_client as api
 
 st.set_page_config(page_title="Dashboard", page_icon="📊", layout="wide")
 
+
 st.markdown("""
 <style>
 /* Calm palette: sage, soft teal, warm sand, muted rose */
@@ -68,29 +69,11 @@ h1, h2, h3 { color: var(--ink) !important; font-weight: 600; }
 </style>
 """, unsafe_allow_html=True)
 
-# ──────────────────────────────────────────────
-# AUTH & ROLE GATING
-# ──────────────────────────────────────────────
-if not st.session_state.get("token"):
-    st.warning("Please log in from the Home page first.")
-    st.stop()
-
-role = st.session_state.user.get("role", "user")
-
-# ORG ADMIN: only show Insights page
-if role == "admin":
-    st.title("📊 Organization Insights")
-    st.caption("Anonymous, department-level wellness trends — no individual data shown.")
-    _render_org_insights()
-    st.stop()
-
-# INDIVIDUAL USER: show personal dashboard
-_render_personal_dashboard()
-
 
 # ──────────────────────────────────────────────
-# HELPER: ORG ADMIN INSIGHTS VIEW
+# HELPER FUNCTIONS (DEFINED FIRST — before any calls)
 # ──────────────────────────────────────────────
+
 def _render_org_insights():
     department = st.text_input("Filter by department (leave blank for all)", key="org_dept_filter")
     days = st.slider("Look-back window (days)", 7, 180, 30, key="org_days_filter")
@@ -144,9 +127,6 @@ def _render_org_insights():
         st.plotly_chart(fig, use_container_width=True)
 
 
-# ──────────────────────────────────────────────
-# HELPER: PERSONAL DASHBOARD (soothing)
-# ──────────────────────────────────────────────
 def _render_personal_dashboard():
     st.title("📊 Your Wellness Dashboard")
     st.caption("A gentle overview of your patterns — for self-awareness, not diagnosis.")
@@ -293,3 +273,23 @@ def _render_trend_section(title, endpoint, y_col, color):
         st.plotly_chart(fig, use_container_width=True)
     else:
         st.info(f"No {title.lower()} data yet.")
+
+
+# ──────────────────────────────────────────────
+# AUTH & ROLE GATING (NOW calls defined functions)
+# ──────────────────────────────────────────────
+if not st.session_state.get("token"):
+    st.warning("Please log in from the Home page first.")
+    st.stop()
+
+role = st.session_state.user.get("role", "user")
+
+# ORG ADMIN: only show Insights page
+if role == "admin":
+    st.title("📊 Organization Insights")
+    st.caption("Anonymous, department-level wellness trends — no individual data shown.")
+    _render_org_insights()
+    st.stop()
+
+# INDIVIDUAL USER: show personal dashboard
+_render_personal_dashboard()
