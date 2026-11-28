@@ -9,63 +9,118 @@ st.set_page_config(page_title="Dashboard", page_icon="📊", layout="wide")
 
 st.markdown("""
 <style>
-/* Calm palette: sage, soft teal, warm sand, muted rose */
+/* Dark calm palette: deep sage, muted teal, warm charcoal, soft rose */
 :root {
+  --bg-deep: #1A1F1A;
+  --bg-card: #222822;
+  --bg-hover: #2A302A;
   --sage: #88B04B;
-  --sage-light: #D4E6B8;
+  --sage-dim: #6A8A3D;
   --teal: #5FA8A6;
-  --teal-light: #C8E6E4;
-  --sand: #F4E4C1;
-  --sand-light: #FDF6EC;
-  --rose: #D4A5A5;
-  --rose-light: #F5E6E6;
-  --ink: #3D4A4A;
-  --ink-soft: #6B7B7B;
+  --teal-dim: #4A8583;
+  --sand: #C9B896;
+  --sand-dim: #A69676;
+  --rose: #C48A8A;
+  --rose-dim: #9E6E6E;
+  --ink: #E8EDE8;
+  --ink-soft: #A8B8A8;
+  --ink-muted: #7A8A7A;
+  --border: #3A403A;
+  --border-light: #4A504A;
 }
 
-/* Page background */
+/* Page background — DARK */
 .stApp > div:first-child {
-  background: linear-gradient(180deg, #F8FAF8 0%, #F1F5F1 100%);
+  background: var(--bg-deep) !important;
 }
 
-/* Rounded cards */
-.stForm, .stAlert, .stExpander, [data-testid="stMetric"] {
+/* Cards / forms / alerts / expanders / metrics */
+.stForm, .stAlert, .stExpander, [data-testid="stMetric"], .stDataFrame {
+  background: var(--bg-card) !important;
+  border: 1px solid var(--border) !important;
   border-radius: 14px !important;
-  border: 1px solid #E8EDE8 !important;
+  color: var(--ink) !important;
 }
 
-/* Soft typography */
+/* Dataframe cells */
+.stDataFrame [data-testid="stTable"] td, .stDataFrame [data-testid="stTable"] th {
+  background: var(--bg-card) !important;
+  color: var(--ink) !important;
+  border-color: var(--border) !important;
+}
+
+/* Inputs */
+.stTextInput > div > div > input,
+.stNumberInput > div > div > input,
+.stSelectbox > div > div,
+.stSlider > div > div,
+.stTextArea > div > div > textarea {
+  background: var(--bg-card) !important;
+  border: 1px solid var(--border) !important;
+  color: var(--ink) !important;
+  border-radius: 8px !important;
+}
+.stTextInput > div > div > input:focus,
+.stNumberInput > div > div > input:focus,
+.stSelectbox > div > div:focus-within,
+.stTextArea > div > div > textarea:focus {
+  border-color: var(--sage) !important;
+  box-shadow: 0 0 0 2px rgba(136, 176, 75, 0.15) !important;
+}
+
+/* Typography */
 h1, h2, h3 { color: var(--ink) !important; font-weight: 600; }
-.stMarkdown, .stCaption, label { color: var(--ink-soft) !important; }
+.stMarkdown, .stCaption, label, .stRadio > label { color: var(--ink-soft) !important; }
+.stCaption { color: var(--ink-muted) !important; }
 
-/* Risk level badges */
-.badge-low { background: var(--sage-light); color: #2E5D2E; padding: 6px 14px; border-radius: 999px; font-weight: 600; display: inline-block; }
-.badge-moderate { background: var(--sand-light); color: #8B6B2E; padding: 6px 14px; border-radius: 999px; font-weight: 600; display: inline-block; }
-.badge-high { background: var(--rose-light); color: #8B2E2E; padding: 6px 14px; border-radius: 999px; font-weight: 600; display: inline-block; }
-.badge-critical { background: #FADBD8; color: #7B241C; padding: 6px 14px; border-radius: 999px; font-weight: 600; display: inline-block; }
+/* Risk level badges — darker backgrounds */
+.badge-low { background: rgba(136, 176, 75, 0.18); color: var(--sage); padding: 6px 14px; border-radius: 999px; font-weight: 600; display: inline-block; border: 1px solid rgba(136, 176, 75, 0.35); }
+.badge-moderate { background: rgba(201, 184, 150, 0.18); color: var(--sand); padding: 6px 14px; border-radius: 999px; font-weight: 600; display: inline-block; border: 1px solid rgba(201, 184, 150, 0.35); }
+.badge-high { background: rgba(196, 138, 138, 0.18); color: var(--rose); padding: 6px 14px; border-radius: 999px; font-weight: 600; display: inline-block; border: 1px solid rgba(196, 138, 138, 0.35); }
+.badge-critical { background: rgba(229, 115, 115, 0.18); color: #E57373; padding: 6px 14px; border-radius: 999px; font-weight: 600; display: inline-block; border: 1px solid rgba(229, 115, 115, 0.35); }
 
-/* Table styling */
+/* Table styling — dark */
 .risk-table { width: 100%; border-collapse: collapse; margin-top: 8px; }
-.risk-table th { text-align: left; padding: 12px 16px; background: var(--sage-light); color: #2E5D2E; font-weight: 600; font-size: 14px; }
-.risk-table td { padding: 12px 16px; border-bottom: 1px solid #E8EDE8; color: var(--ink); font-size: 14px; }
+.risk-table th { text-align: left; padding: 12px 16px; background: rgba(136, 176, 75, 0.15); color: var(--sage); font-weight: 600; font-size: 14px; border-bottom: 1px solid var(--border); }
+.risk-table td { padding: 12px 16px; border-bottom: 1px solid var(--border); color: var(--ink); font-size: 14px; }
 .risk-table tr:last-child td { border-bottom: none; }
-.risk-table tr:hover td { background: #FAFCFA; }
+.risk-table tr:hover td { background: var(--bg-hover); }
 .risk-score { font-variant-numeric: tabular-nums; font-weight: 600; }
-.score-low { color: #2E5D2E; }
-.score-moderate { color: #8B6B2E; }
-.score-high { color: #8B2E2E; }
-.score-critical { color: #7B241C; }
+.score-low { color: var(--sage); }
+.score-moderate { color: var(--sand); }
+.score-high { color: var(--rose); }
+.score-critical { color: #E57373; }
 
-/* Insight card */
-.insight-card { background: linear-gradient(135deg, var(--teal-light) 0%, var(--sand-light) 100%); border-radius: 16px; padding: 24px; margin-top: 16px; border: 1px solid #DCE8E6; }
+/* Insight card — dark gradient */
+.insight-card { background: linear-gradient(135deg, rgba(95, 168, 166, 0.12) 0%, rgba(201, 184, 150, 0.1) 100%); border-radius: 16px; padding: 24px; margin-top: 16px; border: 1px solid var(--border-light); }
 .insight-title { color: var(--teal); font-weight: 700; font-size: 16px; margin-bottom: 8px; }
 .insight-text { color: var(--ink); line-height: 1.6; }
 
-/* Crisis banner */
-.crisis-banner { background: #FEF3F3; border: 1px solid #F5C6CB; border-radius: 12px; padding: 16px; margin: 16px 0; color: #7B241C; }
+/* Crisis banner — dark */
+.crisis-banner { background: rgba(229, 115, 115, 0.12); border: 1px solid rgba(229, 115, 115, 0.35); border-radius: 12px; padding: 16px; margin: 16px 0; color: #E57373; }
+
+/* Tabs */
+.stTabs [data-baseweb="tab-list"] { background: var(--bg-card); border-radius: 10px; padding: 4px; border: 1px solid var(--border); }
+.stTabs [data-baseweb="tab"] { color: var(--ink-soft) !important; }
+.stTabs [aria-selected="true"] { background: var(--sage) !important; color: var(--bg-deep) !important; }
+
+/* Buttons */
+.stButton > button { background: var(--sage) !important; color: var(--bg-deep) !important; border: none !important; border-radius: 10px !important; font-weight: 600; }
+.stButton > button:hover { background: var(--sage-dim) !important; }
+.stButton > button[kind="secondary"] { background: var(--bg-card) !important; color: var(--ink) !important; border: 1px solid var(--border) !important; }
+.stButton > button[kind="secondary"]:hover { background: var(--bg-hover) !important; }
+
+/* Divider */
+hr { border-color: var(--border) !important; }
+
+/* Sidebar */
+section[data-testid="stSidebar"] { background: var(--bg-card) !important; border-right: 1px solid var(--border) !important; }
+section[data-testid="stSidebar"] .stMarkdown { color: var(--ink-soft) !important; }
 
 /* Hide Streamlit chrome */
 #MainMenu, footer, header { visibility: hidden; }
+
+/* Plotly charts — dark background handled via fig.update_layout in Python */
 </style>
 """, unsafe_allow_html=True)
 
@@ -264,9 +319,9 @@ def _render_trend_section(title, endpoint, y_col, color):
         fig.update_layout(
             plot_bgcolor="rgba(0,0,0,0)",
             paper_bgcolor="rgba(0,0,0,0)",
-            font=dict(family="Inter, sans-serif", color="#3D4A4A", size=13),
-            xaxis=dict(showgrid=False, linecolor="#E8EDE8"),
-            yaxis=dict(showgrid=True, gridcolor="#F0F4F0", linecolor="#E8EDE8"),
+            font=dict(family="Inter, sans-serif", color="#E8EDE8", size=13),
+            xaxis=dict(showgrid=False, linecolor="#3A403A", tickcolor="#3A403A", color="#A8B8A8"),
+            yaxis=dict(showgrid=True, gridcolor="#2A302A", linecolor="#3A403A", tickcolor="#3A403A", color="#A8B8A8"),
             margin=dict(t=30, b=0, l=0, r=0),
         )
         fig.update_traces(line=dict(width=3), marker=dict(size=6))
