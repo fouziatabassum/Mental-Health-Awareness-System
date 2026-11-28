@@ -1,3 +1,10 @@
+[theme]
+base = "dark"
+primaryColor = "#88B04B"
+backgroundColor = "#1A1F1A"
+secondaryBackgroundColor = "#222822"
+textColor = "#E8EDE8"
+
 [client]
 showDeployButton = false
 
