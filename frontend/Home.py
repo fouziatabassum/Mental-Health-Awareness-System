@@ -75,28 +75,40 @@ h1, h2, h3 { color: var(--ink) !important; font-weight: 600; }
 .stMarkdown, .stCaption, label, .stRadio > label { color: var(--ink-soft) !important; }
 .stCaption { color: var(--ink-muted) !important; }
 
-/* Form submit buttons (Login, Register) — MORE PADDING */
-.stForm [data-testid="stFormSubmitButton"] > button {
-  padding: 14px 32px !important;
-  font-size: 16px !important;
+/* ── Login & Register form submit buttons ── */
+.stForm [data-testid="stFormSubmitButton"] > button,
+.stForm button[kind="primary"] {
+  padding: 16px 36px !important;
+  font-size: 17px !important;
   font-weight: 600 !important;
-  border-radius: 12px !important;
-  min-height: 52px !important;
-  min-width: 180px !important;
+  border-radius: 14px !important;
+  min-height: 56px !important;
+  min-width: 200px !important;
+  height: auto !important;
+  transition: background 0.2s ease, transform 0.1s ease, box-shadow 0.2s ease !important;
 }
 
-/* Log out button (secondary) — more padding */
+/* Hover — softer, slightly brighter */
+.stForm [data-testid="stFormSubmitButton"] > button:hover,
+.stForm button[kind="primary"]:hover {
+  filter: brightness(1.08) !important;
+  box-shadow: 0 4px 12px rgba(136, 176, 75, 0.35) !important;
+  transform: translateY(-1px) !important;
+}
+
+/* Clicked/active */
+.stForm [data-testid="stFormSubmitButton"] > button:active,
+.stForm button[kind="primary"]:active {
+  transform: translateY(0) scale(0.985) !important;
+  filter: brightness(0.95) !important;
+}
+
+/* Log out button — keep rounded but smaller */
 .stButton > button[kind="secondary"] {
   padding: 10px 24px !important;
   font-size: 14px !important;
-  border-radius: 10px !important;
+  border-radius: 12px !important;
   min-height: 44px !important;
-}
-
-/* Primary buttons in forms — hover/tap feedback */
-.stForm [data-testid="stFormSubmitButton"] > button:active {
-  transform: scale(0.98);
-  transition: transform 0.05s ease;
 }
 
 /* Risk level badges — darker backgrounds */
