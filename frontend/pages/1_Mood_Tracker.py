@@ -3,6 +3,8 @@ import plotly.express as px
 import streamlit as st
 
 from utils import api_client as api
+from utils.styles import apply_dark_calm_style
+apply_dark_calm_style()
 
 st.set_page_config(page_title="Mood Tracker", page_icon="🙂")
 
@@ -32,6 +34,15 @@ if r.status_code == 200 and r.json():
     df = pd.DataFrame(r.json())
     df["date"] = pd.to_datetime(df["date"])
     fig = px.line(df, x="date", y="mood", markers=True, title="Mood over time")
+    fig.update_layout(
+        plot_bgcolor="rgba(0,0,0,0)",
+        paper_bgcolor="rgba(0,0,0,0)",
+        font=dict(family="Inter, sans-serif", color="#E8EDE8", size=13),
+        xaxis=dict(showgrid=False, linecolor="#3A403A", tickcolor="#3A403A", color="#A8B8A8"),
+        yaxis=dict(showgrid=True, gridcolor="#2A302A", linecolor="#3A403A", tickcolor="#3A403A", color="#A8B8A8"),
+        margin=dict(t=30, b=0, l=0, r=0),
+    )
+    fig.update_traces(line=dict(width=3), marker=dict(size=6))
     st.plotly_chart(fig, use_container_width=True)
     st.dataframe(df[["date", "mood", "energy", "sleep", "stress", "notes"]], use_container_width=True)
 else:

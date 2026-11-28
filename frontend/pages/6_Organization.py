@@ -3,6 +3,8 @@ import plotly.express as px
 import streamlit as st
 
 from utils import api_client as api
+from utils.styles import apply_dark_calm_style
+apply_dark_calm_style()
 
 st.set_page_config(page_title="Organization Dashboard", page_icon="🏢", layout="wide")
 
@@ -40,7 +42,20 @@ if r.status_code == 200 and r.json():
             continue
         dist = row["risk_distribution"]
         dist_df = pd.DataFrame({"Risk Level": list(dist.keys()), "Count": list(dist.values())})
-        fig = px.pie(dist_df, names="Risk Level", values="Count", title="Risk distribution")
+        fig = px.pie(
+            dist_df, names="Risk Level", values="Count",
+            title=f"{row['department']} — Risk Distribution (n={row['member_count']})",
+            color="Risk Level",
+            color_discrete_map={"Low": "#88B04B", "Moderate": "#D4A843", "High": "#D4A5A5", "Critical": "#E57373"},
+            hole=0.45,
+        )
+        fig.update_traces(textposition="inside", textinfo="percent+label")
+        fig.update_layout(
+            showlegend=False,
+            margin=dict(t=40, b=0, l=0, r=0),
+            font=dict(family="Inter, sans-serif", color="#E8EDE8"),
+            paper_bgcolor="rgba(0,0,0,0)",
+        )
         st.plotly_chart(fig, use_container_width=True)
 else:
     st.info("No organizational data available yet.")

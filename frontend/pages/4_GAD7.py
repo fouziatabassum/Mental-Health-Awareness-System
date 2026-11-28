@@ -2,6 +2,8 @@ import pandas as pd
 import streamlit as st
 
 from utils import api_client as api
+from utils.styles import apply_dark_calm_style
+apply_dark_calm_style()
 
 st.set_page_config(page_title="GAD-7", page_icon="🧠")
 
