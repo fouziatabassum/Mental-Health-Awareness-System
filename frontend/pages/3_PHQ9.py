@@ -38,7 +38,7 @@ with st.form("phq9_form"):
             if result.get("self_harm_flag"):
                 st.error(result["message"])
                 st.info(
-                    "INDIA: Call or text **9152987821** (Suicide & Crisis Lifeline). "
+                    "INDIA: Call or text **14416** (Suicide & Crisis Lifeline). "
                     "If you're outside the India, please search for your local crisis line or emergency number."
                 )
         else:

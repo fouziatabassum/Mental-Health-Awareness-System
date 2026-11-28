@@ -44,7 +44,7 @@ def submit_phq9(
         "self_harm_flag": self_harm_flag,
         "message": (
             "You indicated thoughts of self-harm. Please consider reaching out to a licensed "
-            "professional or a crisis line (e.g. 988 in the US) right away."
+            "professional or a crisis line (e.g. 14416 in the IND) right away."
         )
         if self_harm_flag
         else None,
